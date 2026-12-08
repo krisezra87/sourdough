@@ -1,0 +1,333 @@
+session,frame,cap_top_row,body_top_row,cap_src,body_src,uncertainty_px,quality,note
+watch_20261119_1529,20261119_1529.jpg,960,1000,eye,eye,40,unsure,smeared glass; body hidden
+watch_20261119_1529,20261119_1600.jpg,960,1000,eye,eye,40,unsure,smeared glass; body hidden
+watch_20261119_1529,20261119_1630.jpg,960,1000,eye,eye,40,unsure,smeared glass; body hidden
+watch_20261119_1529,20261119_1700.jpg,960,1000,eye,eye,40,unsure,smeared glass; body hidden
+watch_20261119_1529,20261119_1730.jpg,960,1000,eye,eye,40,unsure,smeared glass; body hidden
+watch_20261119_1529,20261119_1800.jpg,,,,,,dark,
+watch_20261119_1529,20261119_1830.jpg,,,,,,dark,
+watch_20261119_1529,20261119_1900.jpg,960,1000,eye,eye,40,unsure,smeared glass
+watch_20261119_1529,20261119_1930.jpg,960,1000,eye,eye,40,unsure,smeared glass
+watch_20261119_1529,20261119_2000.jpg,960,1000,eye,eye,40,unsure,smeared glass
+watch_20261119_1529,20261119_2100.jpg,,,,,,dark,
+watch_20261119_1529,20261119_2130.jpg,,,,,,dark,
+watch_20261119_1529,20261119_2200.jpg,,,,,,dark,
+watch_20261119_1529,20261119_2230.jpg,945,1030,eye,snap,15,ok,
+watch_20261119_1529,20261119_2300.jpg,945,1030,eye,snap,15,ok,
+watch_20261119_1529,20261119_2330.jpg,945,1030,eye,snap,15,ok,
+watch_20261119_1529,20261120_0000.jpg,945,1027,eye,snap,15,ok,
+watch_20261119_1529,20261120_0030.jpg,945,1023,eye,snap,15,ok,
+watch_20261119_1529,20261120_0100.jpg,945,1020,eye,snap,15,ok,
+watch_20261119_1529,20261120_0130.jpg,945,1018,eye,snap,15,ok,
+watch_20261119_1529,20261120_0200.jpg,945,1014,eye,snap,15,ok,
+watch_20261119_1529,20261120_0230.jpg,945,1012,eye,snap,15,ok,
+watch_20261119_1529,20261120_0300.jpg,945,1009,eye,snap,15,ok,
+watch_20261119_1529,20261120_0330.jpg,945,1006,eye,snap,15,ok,
+watch_20261119_1529,20261120_0400.jpg,945,1004,eye,snap,15,ok,
+watch_20261119_1529,20261120_0430.jpg,945,1003,eye,snap,15,ok,
+watch_20261119_1529,20261120_0500.jpg,945,1002,eye,snap,15,ok,
+watch_20261119_1529,20261120_0530.jpg,945,1002,eye,snap,15,ok,
+watch_20261119_1529,20261120_0600.jpg,945,1002,eye,snap,15,ok,
+watch_20261119_1529,20261120_0630.jpg,945,1001,eye,snap,15,ok,
+watch_20261119_1529,20261120_0700.jpg,945,1002,eye,snap,15,ok,
+watch_20261119_1529,20261120_0730.jpg,,,,,,dark,
+watch_20261119_1529,20261120_0800.jpg,960,1001,eye,snap,15,ok,orange cast
+watch_20261119_1529,20261120_0900.jpg,945,1003,eye,snap,15,ok,
+watch_20261119_1529,20261120_0930.jpg,,,,,,dark,
+watch_20261119_1529,20261120_1000.jpg,945,1003,eye,snap,15,ok,
+watch_20261120_1030,20261120_1030.jpg,880,1035,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1100.jpg,880,1035,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1130.jpg,880,1034,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1200.jpg,880,1025,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1230.jpg,880,1025,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1300.jpg,880,1025,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1330.jpg,880,1025,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1400.jpg,880,1025,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1430.jpg,880,1024,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1500.jpg,875,1010,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1530.jpg,875,1010,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1600.jpg,875,1010,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1630.jpg,875,1004,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1700.jpg,884,1000,snap,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1730.jpg,875,996,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1800.jpg,875,993,eye,snap,15,ok,cap mixed with smear
+watch_20261120_1030,20261120_1830.jpg,860,987,eye,snap,15,ok,rig shifted at 1830
+watch_20261120_1030,20261120_1900.jpg,857,985,snap,snap,15,ok,rig shifted at 1830
+watch_20261120_1030,20261120_1930.jpg,853,982,snap,snap,15,ok,rig shifted at 1830
+watch_20261120_1030,20261120_2000.jpg,851,975,snap,snap,15,ok,rig shifted at 1830
+watch_20261120_1030,20261120_2030.jpg,,,,,,dark,
+watch_20261120_1030,20261120_2100.jpg,845,972,snap,snap,15,ok,
+watch_20261120_1030,20261120_2130.jpg,844,970,snap,snap,15,ok,
+watch_20261120_1030,20261120_2200.jpg,843,969,snap,snap,15,ok,
+watch_20261120_2224,20261120_2224.jpg,779,859,snap,snap,10,clear,
+watch_20261120_2224,20261120_2230.jpg,780,859,snap,snap,10,clear,
+watch_20261120_2224,20261120_2300.jpg,783,860,snap,snap,10,clear,
+watch_20261120_2224,20261120_2330.jpg,783,860,snap,snap,10,clear,
+watch_20261120_2224,20261121_0000.jpg,781,859,snap,snap,10,clear,
+watch_20261120_2224,20261121_0030.jpg,780,856,snap,snap,10,clear,
+watch_20261120_2224,20261121_0100.jpg,777,852,snap,snap,10,clear,
+watch_20261120_2224,20261121_0130.jpg,772,846,snap,snap,10,clear,
+watch_20261120_2224,20261121_0200.jpg,766,838,snap,snap,10,clear,
+watch_20261120_2224,20261121_0230.jpg,757,828,snap,snap,10,clear,
+watch_20261120_2224,20261121_0300.jpg,,,,,,dark,
+watch_20261120_2224,20261121_0330.jpg,736,804,snap,snap,10,clear,
+watch_20261120_2224,20261121_0400.jpg,723,790,snap,snap,10,clear,
+watch_20261120_2224,20261121_0430.jpg,707,775,snap,snap,10,clear,
+watch_20261120_2224,20261121_0500.jpg,691,760,snap,snap,10,clear,
+watch_20261120_2224,20261121_0530.jpg,674,744,snap,snap,10,clear,
+watch_20261120_2224,20261121_0600.jpg,657,728,snap,snap,10,clear,
+watch_20261120_2224,20261121_0630.jpg,640,711,snap,snap,10,clear,
+watch_20261120_2224,20261121_0700.jpg,624,694,snap,snap,10,clear,
+watch_20261120_2224,20261121_0730.jpg,608,675,snap,snap,10,clear,
+watch_20261120_2224,20261121_0800.jpg,606,664,snap,snap,10,clear,
+watch_20261120_2224,20261121_0830.jpg,600,657,interp,snap,10,clear,
+watch_20261120_2224,20261121_0900.jpg,594,641,snap,snap,10,clear,
+watch_20261120_2224,20261121_0930.jpg,586,628,snap,snap,10,clear,
+watch_20261120_2224,20261121_1000.jpg,597,626,snap,snap,10,clear,
+watch_20261120_2224,20261121_1030.jpg,585,622,snap,snap,10,clear,
+watch_20261121_1120,20261121_1120.jpg,,,,,,hidden,"low fill; dough behind collar, glass smears only"
+watch_20261121_1120,20261121_1130.jpg,,,,,,hidden,"low fill; dough behind collar, glass smears only"
+watch_20261121_1120,20261121_1200.jpg,,,,,,hidden,"low fill; dough behind collar, glass smears only"
+watch_20261121_1120,20261121_1230.jpg,,,,,,hidden,"low fill; dough behind collar, glass smears only"
+watch_20261121_1120,20261121_1300.jpg,,,,,,hidden,"low fill; dough behind collar, glass smears only"
+watch_20261121_1120,20261121_1330.jpg,,,,,,hidden,"low fill; dough behind collar, glass smears only"
+watch_20261121_1120,20261121_1400.jpg,,,,,,dark,
+watch_20261121_1120,20261121_1430.jpg,,,,,,hidden,"rig being moved, odd light"
+watch_20261121_1120,20261121_1500.jpg,,,,,,hidden,"rig being moved, odd light"
+watch_20261121_1120,20261121_1530.jpg,,,,,,dark,
+watch_20261121_1120,20261121_1600.jpg,,,,,,dark,
+watch_20261121_1120,20261121_1630.jpg,,,,,,hidden,rig moved
+watch_20261121_1120,20261121_1700.jpg,,1045,,eye,30,unsure,low fill; body seen only near collar top
+watch_20261121_1120,20261121_1730.jpg,,1045,,eye,30,unsure,low fill; body seen only near collar top
+watch_20261121_1120,20261121_1800.jpg,,1045,,eye,30,unsure,low fill; body seen only near collar top
+watch_20261121_1120,20261121_1830.jpg,,1045,,eye,30,unsure,low fill; body seen only near collar top
+watch_20261121_1120,20261121_1900.jpg,,1045,,eye,30,unsure,low fill; body seen only near collar top
+watch_20261121_1120,20261121_1930.jpg,,1040,,eye,30,unsure,low fill; bubble at 1030-1050
+watch_20261121_1120,20261121_2000.jpg,,1040,,eye,30,unsure,low fill; bubble at 1030-1050
+watch_20261121_1120,20261121_2030.jpg,,1040,,eye,30,unsure,low fill; bubble at 1030-1050
+watch_20261121_1120,20261121_2100.jpg,,1040,,eye,30,unsure,low fill; bubble at 1030-1050
+watch_20261121_1120,20261121_2130.jpg,,1040,,eye,30,unsure,low fill; bubble at 1030-1050
+watch_20261121_1120,20261121_2200.jpg,,1040,,eye,30,unsure,low fill; bubble at 1030-1050
+watch_20261121_1120,20261121_2230.jpg,,1040,,eye,30,unsure,low fill; bubble at 1030-1050
+watch_20261121_2252,20261121_2252.jpg,772,835,snap,eye,15,ok,
+watch_20261121_2252,20261121_2300.jpg,779,835,snap,eye,15,ok,
+watch_20261121_2252,20261121_2330.jpg,781,835,snap,eye,15,ok,
+watch_20261121_2252,20261122_0000.jpg,779,835,snap,eye,15,ok,
+watch_20261121_2252,20261122_0030.jpg,772,835,snap,eye,15,ok,
+watch_20261121_2252,20261122_0100.jpg,764,817,snap,eye,15,ok,
+watch_20261121_2252,20261122_0130.jpg,755,807,snap,eye,15,ok,
+watch_20261121_2252,20261122_0200.jpg,742,807,snap,eye,15,ok,
+watch_20261121_2252,20261122_0230.jpg,731,787,snap,eye,15,ok,
+watch_20261121_2252,20261122_0300.jpg,721,777,snap,eye,15,ok,
+watch_20261121_2252,20261122_0330.jpg,710,767,snap,eye,15,ok,
+watch_20261121_2252,20261122_0400.jpg,698,757,snap,eye,15,ok,
+watch_20261121_2252,20261122_0430.jpg,686,742,snap,snap,15,ok,
+watch_20261121_2252,20261122_0500.jpg,676,726,snap,snap,15,ok,
+watch_20261121_2252,20261122_0530.jpg,675,717,snap,eye,15,ok,
+watch_20261121_2252,20261122_0600.jpg,663,696,snap,snap,15,ok,
+watch_20261121_2252,20261122_0630.jpg,660,686,snap,snap,15,ok,
+watch_20261121_2252,20261122_0700.jpg,653,675,snap,snap,15,ok,
+watch_20261121_2252,20261122_0730.jpg,648,669,snap,snap,15,ok,
+watch_20261121_2252,20261122_0800.jpg,654,672,snap,snap,15,ok,
+watch_20261121_2252,20261122_0830.jpg,649,667,snap,snap,15,ok,
+watch_20261121_2252,20261122_0900.jpg,641,667,snap,eye,15,ok,
+watch_20261121_2252,20261122_0930.jpg,651,667,snap,eye,15,ok,
+watch_20261121_2252,20261122_1000.jpg,647,667,snap,eye,15,ok,
+watch_20261121_2252,20261122_1030.jpg,644,677,snap,eye,15,ok,
+watch_20261121_2252,20261122_1100.jpg,660,690,snap,snap,15,ok,
+watch_20261122_2025,20261122_2025.jpg,781,935,snap,snap,15,ok,"lit smear blob, body edge unclear"
+watch_20261122_2025,20261122_2030.jpg,780,935,snap,snap,15,ok,"lit smear blob, body edge unclear"
+watch_20261122_2025,20261122_2100.jpg,810,934,eye,snap,15,ok,"lit smear blob, body edge unclear"
+watch_20261122_2125,20261122_2125.jpg,854,900,snap,eye,15,ok,faint tan band; little visible rise
+watch_20261122_2125,20261122_2130.jpg,856,900,snap,eye,15,ok,faint tan band; little visible rise
+watch_20261122_2125,20261122_2200.jpg,852,900,snap,eye,15,ok,faint tan band; little visible rise
+watch_20261122_2125,20261122_2230.jpg,854,900,snap,eye,15,ok,faint tan band; little visible rise
+watch_20261122_2125,20261122_2300.jpg,852,900,snap,eye,15,ok,faint tan band; little visible rise
+watch_20261122_2125,20261122_2330.jpg,852,900,snap,eye,15,ok,faint tan band; little visible rise
+watch_20261122_2125,20261123_0000.jpg,852,900,snap,eye,15,ok,faint tan band; little visible rise
+watch_20261122_2125,20261123_0030.jpg,848,900,snap,eye,15,ok,faint tan band; little visible rise
+watch_20261122_2125,20261123_0100.jpg,847,900,snap,eye,15,ok,
+watch_20261122_2125,20261123_0130.jpg,844,900,snap,eye,15,ok,
+watch_20261122_2125,20261123_0200.jpg,841,900,snap,eye,15,ok,
+watch_20261122_2125,20261123_0230.jpg,838,900,snap,eye,15,ok,
+watch_20261122_2125,20261123_0300.jpg,835,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_0330.jpg,833,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_0400.jpg,831,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_0430.jpg,828,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_0500.jpg,825,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_0530.jpg,823,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_0600.jpg,820,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_0630.jpg,820,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_0700.jpg,820,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_0730.jpg,820,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_0800.jpg,820,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_0830.jpg,821,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_0900.jpg,822,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_0930.jpg,824,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_1000.jpg,826,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_1030.jpg,827,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_1100.jpg,827,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_1130.jpg,830,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_1200.jpg,831,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_1230.jpg,832,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_1300.jpg,835,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_1330.jpg,833,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_1400.jpg,835,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_1430.jpg,835,895,snap,eye,15,ok,
+watch_20261122_2125,20261123_1500.jpg,930,980,eye,eye,40,unsure,jar handled before 15:06 session
+watch_20261123_1506,20261123_1506.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_1530.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_1600.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_1630.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_1700.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_1730.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_1800.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_1830.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_1900.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_1930.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_2000.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_2030.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_2100.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_2130.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_2200.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_2230.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_2300.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261123_2330.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0000.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0030.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0100.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0130.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0200.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0230.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0300.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0330.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0400.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0430.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0500.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0530.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0600.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0630.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0700.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0730.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261123_1506,20261124_0800.jpg,905,960,eye,eye,20,unsure,"static all session; faint pink band, body edge unclear"
+watch_20261124_0818,20261124_0818.jpg,828,847,snap,eye,15,ok,before 12:00 jar change; patches may be smear
+watch_20261124_0818,20261124_0830.jpg,828,847,snap,eye,15,ok,before 12:00 jar change; patches may be smear
+watch_20261124_0818,20261124_0900.jpg,828,847,snap,eye,15,ok,before 12:00 jar change; patches may be smear
+watch_20261124_0818,20261124_0930.jpg,828,847,snap,eye,15,ok,before 12:00 jar change; patches may be smear
+watch_20261124_0818,20261124_1000.jpg,828,847,snap,eye,15,ok,before 12:00 jar change; patches may be smear
+watch_20261124_0818,20261124_1030.jpg,827,847,snap,eye,15,ok,before 12:00 jar change; patches may be smear
+watch_20261124_0818,20261124_1100.jpg,827,847,snap,eye,15,ok,before 12:00 jar change; patches may be smear
+watch_20261124_0818,20261124_1130.jpg,824,847,snap,eye,15,ok,before 12:00 jar change; patches may be smear
+watch_20261124_0818,20261124_1200.jpg,821,853,snap,eye,15,ok,jar changed at 12:00
+watch_20261124_0818,20261124_1230.jpg,819,853,snap,eye,15,ok,jar changed at 12:00
+watch_20261124_0818,20261124_1300.jpg,817,853,snap,eye,15,ok,jar changed at 12:00
+watch_20261124_0818,20261124_1330.jpg,813,853,snap,eye,15,ok,jar changed at 12:00
+watch_20261124_0818,20261124_1400.jpg,810,837,snap,eye,15,ok,
+watch_20261124_0818,20261124_1430.jpg,805,835,snap,eye,15,ok,
+watch_20261124_0818,20261124_1500.jpg,799,835,snap,eye,15,ok,
+watch_20261124_0818,20261124_1530.jpg,788,827,snap,eye,15,ok,
+watch_20261124_0818,20261124_1600.jpg,778,823,snap,eye,15,ok,
+watch_20261124_0818,20261124_1630.jpg,771,807,snap,eye,15,ok,
+watch_20261124_0818,20261124_1700.jpg,764,797,snap,eye,15,ok,
+watch_20261124_0818,20261124_1730.jpg,759,797,snap,eye,15,ok,
+watch_20261124_0818,20261124_1800.jpg,752,804,snap,snap,15,ok,
+watch_20261124_0818,20261124_1830.jpg,748,793,snap,eye,15,ok,
+watch_20261124_0818,20261124_1900.jpg,744,793,snap,eye,15,ok,
+watch_20261124_0818,20261124_1930.jpg,747,793,snap,eye,15,ok,
+watch_20261124_0818,20261124_2000.jpg,740,777,snap,eye,15,ok,
+watch_20261124_0818,20261124_2030.jpg,736,777,snap,eye,15,ok,
+watch_20261124_0818,20261124_2100.jpg,740,777,snap,eye,15,ok,
+watch_20261124_0818,20261124_2130.jpg,735,777,snap,eye,15,ok,
+watch_20261124_2202,20261124_2202.jpg,708,825,snap,snap,15,ok,
+watch_20261124_2202,20261124_2230.jpg,715,827,snap,snap,15,ok,
+watch_20261124_2202,20261124_2300.jpg,716,828,snap,snap,15,ok,
+watch_20261124_2202,20261124_2330.jpg,717,827,snap,snap,15,ok,
+watch_20261124_2202,20261125_0000.jpg,716,827,snap,snap,15,ok,
+watch_20261124_2202,20261125_0030.jpg,716,827,snap,snap,15,ok,
+watch_20261124_2202,20261125_0100.jpg,716,827,snap,snap,15,ok,
+watch_20261124_2202,20261125_0130.jpg,714,826,snap,snap,15,ok,
+watch_20261124_2202,20261125_0200.jpg,712,825,snap,snap,15,ok,
+watch_20261124_2202,20261125_0230.jpg,709,822,snap,snap,15,ok,
+watch_20261124_2202,20261125_0300.jpg,707,820,snap,snap,15,ok,
+watch_20261124_2202,20261125_0330.jpg,702,822,snap,snap,15,ok,
+watch_20261124_2202,20261125_0400.jpg,695,816,snap,snap,10,clear,
+watch_20261124_2202,20261125_0430.jpg,688,811,snap,snap,10,clear,
+watch_20261124_2202,20261125_0500.jpg,680,804,snap,snap,10,clear,
+watch_20261124_2202,20261125_0530.jpg,671,798,snap,snap,10,clear,
+watch_20261124_2202,20261125_0600.jpg,667,791,snap,snap,10,clear,
+watch_20261124_2202,20261125_0630.jpg,672,780,snap,snap,10,clear,
+watch_20261124_2202,20261125_0700.jpg,663,766,snap,snap,10,clear,
+watch_20261124_2202,20261125_0730.jpg,652,753,snap,snap,10,clear,
+watch_20261124_2202,20261125_0800.jpg,618,739,snap,snap,10,clear,
+watch_20261124_2202,20261125_0830.jpg,614,727,snap,snap,10,clear,
+watch_20261124_2202,20261125_0900.jpg,603,716,snap,snap,10,clear,
+watch_20261124_2202,20261125_0930.jpg,598,707,snap,snap,10,clear,
+watch_20261124_2202,20261125_1000.jpg,591,695,snap,snap,10,clear,
+watch_20261125_1041,20261125_1041.jpg,884,965,snap,eye,15,ok,low-ish fill; lit band mixed with smear
+watch_20261125_1041,20261125_1100.jpg,880,965,eye,eye,25,unsure,low-ish fill; lit band mixed with smear
+watch_20261125_1041,20261125_1130.jpg,884,965,snap,eye,15,ok,low-ish fill; lit band mixed with smear
+watch_20261125_1041,20261125_1200.jpg,884,965,snap,eye,15,ok,low-ish fill; lit band mixed with smear
+watch_20261125_1041,20261125_1230.jpg,884,965,snap,interp,15,ok,low-ish fill; lit band mixed with smear
+watch_20261125_1041,20261125_1300.jpg,884,965,snap,eye,15,ok,low-ish fill; lit band mixed with smear
+watch_20261125_1041,20261125_1330.jpg,875,960,eye,eye,25,unsure,
+watch_20261125_1041,20261125_1400.jpg,875,960,eye,eye,25,unsure,
+watch_20261125_1041,20261125_1430.jpg,884,960,snap,eye,15,ok,
+watch_20261125_1041,20261125_1500.jpg,875,960,eye,eye,25,unsure,
+watch_20261125_1041,20261125_1530.jpg,875,960,eye,eye,25,unsure,
+watch_20261125_1041,20261125_1600.jpg,875,960,eye,eye,25,unsure,
+watch_20261125_1041,20261125_1630.jpg,870,950,eye,eye,25,unsure,
+watch_20261125_1041,20261125_1700.jpg,870,950,eye,eye,25,unsure,
+watch_20261125_1041,20261125_1730.jpg,870,950,eye,eye,25,unsure,
+watch_20261125_1041,20261125_1800.jpg,860,942,eye,snap,15,ok,
+watch_20261125_1041,20261125_1830.jpg,860,940,eye,snap,15,ok,
+watch_20261125_1041,20261125_1900.jpg,860,938,eye,snap,15,ok,
+watch_20261125_1041,20261125_1930.jpg,860,935,eye,snap,15,ok,
+watch_20261125_1041,20261125_2000.jpg,850,932,eye,snap,15,ok,
+watch_20261125_1041,20261125_2030.jpg,850,929,eye,snap,15,ok,
+watch_20261125_1041,20261125_2100.jpg,850,927,eye,snap,15,ok,
+watch_20261125_1041,20261125_2130.jpg,850,925,eye,snap,15,ok,
+watch_20261125_2200,20261125_2200.jpg,,,,,,hidden,"low fill; dough below collar, pink smear"
+watch_20261125_2200,20261125_2230.jpg,,,,,,hidden,"low fill; dough below collar, pink smear"
+watch_20261125_2200,20261126_0900.jpg,,,,,,hidden,no dough edge visible
+watch_20261125_2200,20261126_0930.jpg,,,,,,hidden,no dough edge visible
+watch_20261125_2200,20261126_1030.jpg,,,,,,dark,
+watch_20261125_2200,20261126_1100.jpg,,,,,,hidden,"handling, light on jar"
+watch_20261126_1128,20261126_1128.jpg,1024,1024,snap,snap,15,ok,"low fill; crisp edge just above collar; single edge, cap=body"
+watch_20261126_1128,20261126_1130.jpg,1023,1023,snap,snap,15,ok,"low fill; crisp edge just above collar; single edge, cap=body"
+watch_20261126_1128,20261126_1200.jpg,1023,1023,snap,snap,15,ok,"low fill; crisp edge just above collar; single edge, cap=body"
+watch_20261126_1128,20261126_1230.jpg,1023,1023,snap,snap,15,ok,"low fill; crisp edge just above collar; single edge, cap=body"
+watch_20261126_1128,20261126_1300.jpg,1020,1020,snap,snap,15,ok,"low fill; crisp edge just above collar; single edge, cap=body"
+watch_20261126_1128,20261126_1330.jpg,,,,,,dark,
+watch_20261126_1128,20261126_1400.jpg,1015,1015,snap,snap,15,ok,"single edge, cap=body"
+watch_20261126_1128,20261126_1430.jpg,1012,1012,snap,snap,15,ok,"single edge, cap=body"
+watch_20261126_1128,20261126_1530.jpg,1003,1003,snap,snap,15,ok,"single edge, cap=body"
+watch_20261126_1128,20261126_1700.jpg,985,985,snap,snap,15,ok,"single edge, cap=body"
+watch_20261126_1128,20261126_1730.jpg,,,,,,dark,
+watch_20261126_1128,20261126_1800.jpg,,,,,,dark,
+watch_20261126_1128,20261126_1830.jpg,,,,,,hidden,"handling, light on jar"
+watch_20261126_1128,20261126_1900.jpg,,,,,,dark,
+watch_20261126_1128,20261126_1930.jpg,968,968,snap,snap,15,ok,"single edge, cap=body"
+watch_20261126_1128,20261126_2000.jpg,968,968,snap,snap,15,ok,"single edge, cap=body"
+watch_20261126_1128,20261126_2030.jpg,,,,,,dark,
+watch_20261126_1128,20261126_2100.jpg,967,967,snap,snap,15,ok,"single edge, cap=body"
+watch_20261126_1128,20261126_2130.jpg,967,967,snap,snap,15,ok,"single edge, cap=body"
+watch_20261126_1128,20261126_2200.jpg,,,,,,dark,
+watch_20261126_1128,20261126_2230.jpg,,,,,,dark,
+watch_20261126_1128,20261126_2330.jpg,,,,,,dark,
+watch_20261126_1128,20261127_0000.jpg,,,,,,dark,
+watch_20261126_1128,20261127_0030.jpg,,,,,,dark,
+watch_20261126_1128,20261127_0100.jpg,,,,,,dark,
+watch_20261126_1128,20261127_0130.jpg,,,,,,dark,
+watch_20261126_1128,20261127_0200.jpg,955,955,eye,eye,30,unsure,"jar turned; edge faint; single edge, cap=body"
+watch_20261126_1128,20261127_0230.jpg,,,,,,dark,
+watch_20261126_1128,20261127_0330.jpg,955,955,eye,eye,30,unsure,"single edge, cap=body"
+watch_20261126_1128,20261127_0430.jpg,,,,,,dark,
+watch_20261126_1128,20261127_0500.jpg,,,,,,dark,
+watch_20261126_1128,20261127_0600.jpg,945,945,eye,eye,30,unsure,"top of bubbly zone; single edge, cap=body"
+watch_20261126_1128,20261127_0630.jpg,,,,,,dark,
+watch_20261126_1128,20261127_0700.jpg,945,945,eye,eye,30,unsure,"top of bubbly zone; beige smear above; single edge, cap=body"
+watch_20261126_1128,20261127_0730.jpg,945,945,eye,eye,30,unsure,"top of bubbly zone; beige smear above; single edge, cap=body"
+watch_20261126_1128,20261127_0800.jpg,945,945,eye,eye,30,unsure,"top of bubbly zone; beige smear above; single edge, cap=body"
+watch_20261126_1128,20261127_0830.jpg,945,945,eye,eye,30,unsure,"top of bubbly zone; beige smear above; single edge, cap=body"
+watch_20261126_1128,20261127_0900.jpg,945,945,eye,eye,30,unsure,"top of bubbly zone; beige smear above; single edge, cap=body"
+watch_20261126_1128,20261127_0930.jpg,,,,,,dark,

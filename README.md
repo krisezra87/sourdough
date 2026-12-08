@@ -25,12 +25,15 @@ Moved here from `ha-repo/starter/` on 2026-11-07. Home Assistant keeps only what
 | `cycles.csv` | measured rise after a feed | the outcomes (below); keyed to `feeds.csv` by `feed_id` |
 | `frames.csv` | photo of one jar | measured dough height; `quality` = ok or unreliable |
 | `readings_by_eye.csv` | hand reading | for jars the detector cannot measure (smeared glass) |
+| `height_labels.csv` | ESP32 rig frame in `photos/watch_*/` | by-eye training labels for the height model (below) |
 | `annotations.csv` | event or caveat | handling, unrecorded feeds, outages |
 | `lookup_ready_times.csv` | flour x carryover bucket | derived by `tools/make_lookup.py`; do not edit |
 
 **`feeds.csv` (inputs):** `starter_g`, `starter_source` (which jar the carryover came from) and `starter_ww_frac` (share of the starter's flour that is whole wheat; 1.0 for whole wheat starters, estimated for the AP jar that began as wheat), `flour_name` (brand and kind as logged), `flour_class` (`whole_wheat`, `ap` or `mixed`), `flour_ww_g` and `flour_ap_g` (grams of each, so 50/50 jars fit), `flour_g` (total), `water_g` (`water_g_raw` keeps a logged range), then derived `total_g`, `carryover_frac`, `hydration` and `whole_wheat_frac`. `complete` is 0 when weights are missing.
 
 **`cycles.csv` (outcomes):** hours from the feed to `lag_h`, `half_rise_h`, `ready_90_h` (90% of the rise, the headline number), `peak_h` with `peak_h_min` / `peak_h_max` (the peak is approximate and often a range), `plateau_h` (`plateau_open` = 1 means it was still going when the data ended), `rise_ratio`, `end_over_peak`. Temperature: `temp_f_mean` (mean pantry temperature over the cycle) and `temp_source` (probe, thermostat proxy, thermometer, or blank). `include_in_lookup` and `exclude_reason` are editable.
+
+**`height_labels.csv` (model labels for cols 650-950, 2026-11-25/27):** full-res rows (larger = lower). `cap_top_row` = top of the lit band where dough meets the glass (the surface, as in `readings_by_eye.csv`); `body_top_row` = top of the darker, bubbly dough body under it (low-fill frames with one edge: cap = body). Each was read by eye (0.5x montages, wide full-res crops where unclear) and then moved to the strongest brightness step of the cols 650-950 row profile within +/-30 px (cap: brighter below, body: darker below), if that step was at least 5 grey levels. `cap_src` / `body_src`: `snap` (moved to the step), `eye` (no clear step; by-eye value kept), `interp` (snap was an outlier vs. neighbours; neighbour median). `quality`: `clear` (+/-10 px), `ok` (+/-15), `unsure` (+/-20-40), `dark` (light off), `hidden` (low fill behind the nest collar, or rig moving). Blank rows are unlabeled, never guessed.
 
 Conventions: local time, grams, hours from the feed. `carryover_frac` = starter / (starter + flour + water). `hydration` = (water + starter/2) / (flour + starter/2). Approximate values are fine; say so in `notes`. Missing is blank, never guessed.
 

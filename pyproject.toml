@@ -1,0 +1,28 @@
+[project]
+name = "sourdough"
+version = "0.1.0"
+description = "Starter feed log, watch-mode analysis and the height model"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "pillow",
+]
+
+[dependency-groups]
+ml = [
+    "torch",
+    "torchvision",
+    "scikit-learn",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }

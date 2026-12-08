@@ -9,3 +9,5 @@ docs/*.out
 docs/*.fls
 docs/*.fdb_latexmk
 docs/*.pdf
+.venv/
+results/height_model/*.pt
