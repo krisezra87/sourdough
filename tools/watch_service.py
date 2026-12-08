@@ -10,11 +10,13 @@ Run on a timer (starter-watch.timer (installed by tools/install-watch.sh)), once
      works from the rate of change, so it needs no feed time and can start mid-rise
   4. sends at most one "nearly there" and one "peaked" phone notification per session
      through the HA webhook whose URL is in tools/watch_secret (gitignored), and a
-     heartbeat after every good run; HA texts Kris if the heartbeat stops
+     heartbeat after every run (with the newest frame's time); HA texts Kris if the
+     heartbeat stops, or if no new frame arrives while watch mode is on
   5. saves the pantry temperature (HA 5-minute statistics, read-only over ssh) for the
      session to ~/.cache/starter-watch/temperature.csv; archived with the frames
   6. draws the height chart (~/.cache/starter-watch/chart.png) and copies it to HA at
-     /config/www/starter/live/watch.png for the Starter dashboard
+     /config/www/starter/live/watch.png for the Starter dashboard, with the newest
+     frame as latest.jpg next to it
   Problems with the watcher itself (ssh, rsync, webhook, a crash) go to dunst via
   notify-send, repeats held back for 2 h.
 
@@ -434,6 +436,7 @@ def step(sess, files, forced_jar=None):
 # ---------------------------------------------------------------- chart
 
 CHART_REMOTE = "/config/www/starter/live/watch.png"   # gitignored in the HA repo
+FRAME_REMOTE = "/config/www/starter/live/latest.jpg"  # newest frame, for the Starter dashboard
 CHART_GITIGNORE = "www/starter/live/"
 
 
@@ -563,22 +566,23 @@ def chart(sess, out):
     return out
 
 
-def upload_chart(png):
-    """Copy the chart to HA's www, only once the HA checkout ignores that folder (so
-    ha-sync never commits it). Best effort: a failure here never blocks the alerts."""
+def upload_to_www(src, remote=CHART_REMOTE, what="chart"):
+    """Copy a file (the chart, or the newest frame) to HA's www, only once the HA
+    checkout ignores that folder (so ha-sync never commits it). Best effort: a failure
+    here never blocks the alerts."""
     cmd = (f"grep -qxF '{CHART_GITIGNORE}' /config/.gitignore || exit 3; "
-           f"mkdir -p {Path(CHART_REMOTE).parent} && cat > {CHART_REMOTE}.tmp "
-           f"&& mv {CHART_REMOTE}.tmp {CHART_REMOTE}")
+           f"mkdir -p {Path(remote).parent} && cat > {remote}.tmp "
+           f"&& mv {remote}.tmp {remote}")
     try:
-        r = subprocess.run(["ssh", "-o", "ConnectTimeout=8", HOST, cmd], input=png.read_bytes(),
+        r = subprocess.run(["ssh", "-o", "ConnectTimeout=8", HOST, cmd], input=src.read_bytes(),
                            capture_output=True, timeout=60)
     except (OSError, subprocess.SubprocessError) as e:
-        print(f"chart upload failed: {e}", file=sys.stderr)
+        print(f"{what} upload failed: {e}", file=sys.stderr)
         return
     if r.returncode == 3:
-        print(f"chart not uploaded: HA's .gitignore has no {CHART_GITIGNORE} yet (pull ha-repo there)")
+        print(f"{what} not uploaded: HA's .gitignore has no {CHART_GITIGNORE} yet (pull ha-repo there)")
     elif r.returncode != 0:
-        print(f"chart upload failed: {r.stderr.decode()[:200]}", file=sys.stderr)
+        print(f"{what} upload failed: {r.stderr.decode()[:200]}", file=sys.stderr)
 
 
 # ---------------------------------------------------------------- outside world
@@ -702,6 +706,12 @@ def run_once(dry, forced_jar):
             archive_session()
             shutil.rmtree(CACHE)
             print("watch mode is off; cache cleared")
+        # No folder: watch mode is off, or it is on but no frame has been saved yet
+        # (camera down). The watcher itself is fine, so still check in; HA tells the
+        # two apart and alerts on missing frames separately.
+        if not dry and not webhook({"heartbeat": True}):
+            desktop_error("could not reach the Home Assistant webhook")
+            return 1
         return 0
     frames = CACHE / "frames"
     # a quick off/on between runs never shows the watcher "off": the new session has
@@ -737,14 +747,21 @@ def run_once(dry, forced_jar):
     try:
         png = chart(sess, CACHE / "chart.png")
         if not dry:
-            upload_chart(png)
+            upload_to_www(png)
     except Exception as e:  # noqa: BLE001 - the chart must never stop the alerts
         print(f"chart failed: {type(e).__name__}: {e}", file=sys.stderr)
+    if files and not dry:   # newest frame for the dashboard (HA takes no second shot)
+        upload_to_www(files[-1], FRAME_REMOTE, "frame")
     if failed:
         desktop_error("an alert could not be delivered to Home Assistant (webhook failed); will retry")
         return 1
-    # heartbeat: HA texts Kris if this stops arriving while watch mode is on
-    if not dry and not webhook({"heartbeat": True}):
+    # heartbeat: HA texts Kris if this stops arriving while watch mode is on. It
+    # carries the newest frame's time (from its YYYYMMDD_HHMM name) so HA can also
+    # tell him when the camera stops producing frames
+    beat = {"heartbeat": True}
+    if files:
+        beat["last_frame"] = frame_time(files[-1]).strftime("%Y-%m-%d %H:%M:%S")
+    if not dry and not webhook(beat):
         desktop_error("could not reach the Home Assistant webhook")
         return 1
     if (CACHE / "last_error.json").exists():
