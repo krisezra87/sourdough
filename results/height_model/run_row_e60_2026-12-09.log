@@ -1,21 +1,21 @@
 391 usable frames, 19 sessions, loaded in 2 s
-watch_20261119_1529: 29 frames, 219 s
-watch_20261120_1030: 23 frames, 222 s
-watch_20261120_2224: 25 frames, 224 s
-watch_20261121_2252: 26 frames, 225 s
-watch_20261122_2025: 3 frames, 242 s
+watch_20261119_1529: 29 frames, 220 s
+watch_20261120_1030: 23 frames, 226 s
+watch_20261120_2224: 25 frames, 226 s
+watch_20261121_2252: 26 frames, 224 s
+watch_20261122_2025: 3 frames, 244 s
 watch_20261122_2125: 37 frames, 223 s
-watch_20261123_1506: 35 frames, 218 s
-watch_20261124_0818: 28 frames, 223 s
+watch_20261123_1506: 35 frames, 220 s
+watch_20261124_0818: 28 frames, 224 s
 watch_20261124_2202: 25 frames, 228 s
-watch_20261125_1041: 23 frames, 225 s
-watch_20261126_1128: 21 frames, 231 s
-watch_20261127_1000: 22 frames, 234 s
-watch_20261127_2200: 13 frames, 239 s
+watch_20261125_1041: 23 frames, 234 s
+watch_20261126_1128: 21 frames, 235 s
+watch_20261127_1000: 22 frames, 235 s
+watch_20261127_2200: 13 frames, 241 s
 watch_20261206_2250: 27 frames, 233 s
-watch_20261207_1357: 3 frames, 245 s
+watch_20261207_1357: 3 frames, 248 s
 watch_20261208_0800: 15 frames, 241 s
-watch_20261208_2239: 23 frames, 228 s
+watch_20261208_2239: 23 frames, 236 s
 session | n (clear/ok) | step MAE | RF MAE | CNN MAE | n eye-read | step | RF | CNN
 20261119_1529 | 21 | 12 | 67 | 37 | 21 | 12 | 67 | 37
 20261120_1030 | 23 | 9 | 61 | 23 | 16 | 11 | 63 | 27

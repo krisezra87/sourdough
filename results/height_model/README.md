@@ -64,3 +64,23 @@ regressed number. Raw output: `loso_summary_row.txt`, `loso_predictions_row.csv`
   that column flatters both step and row CNN.
 - Next: combine (row CNN scores with the regression CNN as a prior on where to look), and
   more eye-read labels on hard frames so the hard cases are actually graded.
+
+# Combined: regression prior + row CNN + tracking, 2026-12-09 (`tools/height_combine.py`)
+
+Row CNN log-probabilities, minus a Huber penalty for distance from the regression CNN
+(weight 2, sd 20 rows), then Viterbi over each session (Huber on the row change, 10
+half-res rows per 30 min). All held-out predictions; parameters chosen on these same 17
+sessions from a small grid, so slightly optimistic.
+
+| MAE (rows) | regression CNN | row CNN | combined |
+|---|---|---|---|
+| all clear/ok | 19 | 9.5 | 8.4 |
+| eye-read | 22 | 28 | 21.8 |
+| unsure | 13 | 33 | 15.7 |
+| 12-08 big build | 53 | 3.6 | 3.2 |
+| 11-19 smeared | 20 | 50 | 21 |
+
+Best or near-best in every column. Tracking alone barely helped (the row CNN's misses are
+a consistently wrong edge for a whole session, not one-frame jumps); the regression prior
+is what fixes the smeared and lumpy frames. A heavier prior (weight 4) trades the 12-08
+build (5 px) for slightly better hard frames (eye-read 20, unsure 13).

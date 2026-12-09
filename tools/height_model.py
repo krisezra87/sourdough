@@ -159,6 +159,8 @@ def cnn_fold(train, test, epochs, seed=0):
     return rows, vis
 
 
+ROW_SCORES = []   # per-row log-probabilities from row_fold, in test order (for tracking)
+
 # ---- method 4: row-wise CNN (edge score per row, shift-equivariant) ----------------
 def row_fold(train, test, epochs, seed=0):
     """ResNet18 layers 1-3 (fully convolutional), features averaged over the width,
@@ -235,6 +237,7 @@ def row_fold(train, test, epochs, seed=0):
             opt.zero_grad(); loss.backward(); opt.step(); sched.step()
     net.eval()
     out_rows, out_vis = [], []
+    global ROW_SCORES
     with torch.no_grad():
         for i in range(0, len(test), 16):
             x, _, _, _ = batch(test[i:i + 16], aug=False)
@@ -246,6 +249,7 @@ def row_fold(train, test, epochs, seed=0):
                 r = float((p * rows[lo:hi]).sum())                # soft-argmax near the peak
                 out_rows.append((r + WIN_TOP) * 2 + REG_Y0)
                 out_vis.append(float(torch.sigmoid(v)))
+                ROW_SCORES.append(torch.log_softmax(lg, 0).numpy().astype(np.float32))
     return out_rows, out_vis
 
 
@@ -285,6 +289,10 @@ def main():
                               cap=it["cap"], step=p1, rf=p2, cnn=p3, cnn_vis=pv))
         print(f"{s}: {len(test)} frames, {time.time() - t:.0f} s", flush=True)
     tag = "_row" if a.row else ""
+    if a.row and ROW_SCORES:
+        # one log-prob vector per test frame (WIN_H rows; full-res row = (i + WIN_TOP) * 2 + REG_Y0)
+        np.savez_compressed(OUT / "row_scores.npz", keys=np.array([f"{p['session']}/{p['frame']}" for p in preds]),
+                            scores=np.stack(ROW_SCORES), win_top=WIN_TOP, reg_y0=REG_Y0)
     with open(OUT / f"loso_predictions{tag}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(preds[0])); w.writeheader(); w.writerows(preds)
     summarize(preds, tag)
