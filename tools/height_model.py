@@ -25,11 +25,12 @@ LABELS = ROOT / "data" / "height_labels.csv"
 OUT = ROOT / "results" / "height_model"
 
 # Preloaded region (full-res) and the model window inside it, all at half resolution.
-REG_Y0, REG_X0 = 400, 600           # region rows 400-1200, cols 600-1000
-REG_H, REG_W = 400, 200             # half-res size of the region
-WIN_H, WIN_W = 320, 150             # window = 640 full-res rows x 300 cols
-WIN_TOP, WIN_LEFT = 40, 25          # nominal window: full-res rows 480-1120, cols 650-950
-MAX_DY, MAX_DX = 35, 20             # augmentation shifts (half-res px)
+# Widened 2026-12-09 (was rows 480-1120): the 12-08 build rose to row 467.
+REG_Y0, REG_X0 = 300, 600           # region rows 300-1200, cols 600-1000
+REG_H, REG_W = 450, 200             # half-res size of the region
+WIN_H, WIN_W = 400, 150             # window = 800 full-res rows x 300 cols
+WIN_TOP, WIN_LEFT = 25, 25          # nominal window: full-res rows 350-1150, cols 650-950
+MAX_DY, MAX_DX = 25, 20             # augmentation shifts (half-res px): +/-50 full-res rows
 WEIGHT = {"clear": 1.0, "ok": 1.0, "unsure": 0.3}
 DARK = 30
 
@@ -70,7 +71,7 @@ def win_row(cap, dy=0):
 
 
 # ---- method 1: brightness step (no labels needed) ---------------------------------
-def step_predict(it, lo=560, hi=1050):
+def step_predict(it, lo=440, hi=1100):
     k = np.convolve(it["prof"], np.ones(9) / 9, "same")
     g = np.zeros_like(k); g[8:-8] = k[16:] - k[:-16]
     return float(lo + np.argmax(g[lo:hi]))
@@ -158,15 +159,112 @@ def cnn_fold(train, test, epochs, seed=0):
     return rows, vis
 
 
+# ---- method 4: row-wise CNN (edge score per row, shift-equivariant) ----------------
+def row_fold(train, test, epochs, seed=0):
+    """ResNet18 layers 1-3 (fully convolutional), features averaged over the width,
+    a 1-D conv head gives one edge logit per feature row; upsampled to every half-res
+    row of the window and trained with cross-entropy against a narrow Gaussian at the
+    labelled row. A surface at a height never seen in training still looks like an
+    edge, unlike a single regressed number. Visibility = a small pooled head."""
+    import torch
+    import torch.nn as nn
+    import torchvision
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+    mean = torch.tensor([0.485, 0.456, 0.406]).view(3, 1, 1)
+    std = torch.tensor([0.229, 0.224, 0.225]).view(3, 1, 1)
+    rows = torch.arange(WIN_H).float()
+
+    class Net(nn.Module):
+        def __init__(self):
+            super().__init__()
+            b = torchvision.models.resnet18(weights=torchvision.models.ResNet18_Weights.DEFAULT)
+            self.stem = nn.Sequential(b.conv1, b.bn1, b.relu, b.maxpool, b.layer1)
+            self.l2, self.l3 = b.layer2, b.layer3
+            self.head = nn.Sequential(nn.Conv1d(384, 128, 5, padding=2), nn.ReLU(),
+                                      nn.Conv1d(128, 1, 5, padding=2))
+            self.vis = nn.Linear(256, 1)
+
+        def forward(self, x):
+            f2 = self.l2(self.stem(x))                     # stride 8
+            f3 = self.l3(f2)                               # stride 16
+            up = nn.functional.interpolate(f3, size=f2.shape[2:], mode="bilinear", align_corners=False)
+            seq = torch.cat([f2, up], 1).mean(3)           # B x 384 x H/8
+            logit = self.head(seq)                         # B x 1 x H/8
+            logit = nn.functional.interpolate(logit, size=WIN_H, mode="linear", align_corners=False)[:, 0]
+            return logit, self.vis(f3.mean((2, 3)))[:, 0]
+
+    def tensor(w):
+        return (torch.from_numpy(np.ascontiguousarray(w)).permute(2, 0, 1).float() / 255 - mean) / std
+
+    def batch(items, aug):
+        xs, ys, vs, ws = [], [], [], []
+        for it in items:
+            dy = int(rng.integers(-MAX_DY, MAX_DY + 1)) if aug else 0
+            dx = int(rng.integers(-MAX_DX, MAX_DX + 1)) if aug else 0
+            w = window(it["reg"], dy, dx).astype(np.float32)
+            if aug:
+                w = w * rng.uniform(0.75, 1.25) + rng.uniform(-20, 20)
+                w = (w - w.mean()) * rng.uniform(0.8, 1.2) + w.mean()
+                w = w * rng.uniform(0.92, 1.08, size=3)
+                if rng.random() < 0.5:
+                    w = w[:, ::-1]
+                w = np.clip(w, 0, 255)
+            xs.append(tensor(w.astype(np.uint8)))
+            ys.append(win_row(it["cap"], dy) if it["vis"] else -1.0)
+            vs.append(float(it["vis"])); ws.append(it["w"])
+        return torch.stack(xs), torch.tensor(ys), torch.tensor(vs), torch.tensor(ws)
+
+    net = Net()
+    opt = torch.optim.AdamW(net.parameters(), lr=3e-4, weight_decay=1e-4)
+    steps = epochs * int(np.ceil(len(train) / 16))
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=1e-3, total_steps=steps)
+    bce = nn.BCEWithLogitsLoss()
+    net.train()
+    for ep in range(epochs):
+        order = rng.permutation(len(train))
+        for i in range(0, len(order), 16):
+            x, y, v, w = batch([train[j] for j in order[i:i + 16]], aug=True)
+            logit, vl = net(x)
+            inside = (v > 0) & (y >= 0) & (y < WIN_H)
+            tgt = torch.exp(-0.5 * ((rows[None] - y[:, None]) / 3.0) ** 2)
+            tgt = tgt / tgt.sum(1, keepdim=True).clamp(min=1e-6)
+            ce = -(tgt * torch.log_softmax(logit, 1)).sum(1)
+            m = inside.float() * w
+            loss = (ce * m).sum() / m.sum().clamp(min=1e-6) + 0.2 * bce(vl, v)
+            opt.zero_grad(); loss.backward(); opt.step(); sched.step()
+    net.eval()
+    out_rows, out_vis = [], []
+    with torch.no_grad():
+        for i in range(0, len(test), 16):
+            x, _, _, _ = batch(test[i:i + 16], aug=False)
+            logit, vl = net(x)
+            for lg, v in zip(logit, vl):
+                k = int(torch.argmax(lg))
+                lo, hi = max(0, k - 10), min(WIN_H, k + 11)
+                p = torch.softmax(lg[lo:hi], 0)
+                r = float((p * rows[lo:hi]).sum())                # soft-argmax near the peak
+                out_rows.append((r + WIN_TOP) * 2 + REG_Y0)
+                out_vis.append(float(torch.sigmoid(v)))
+    return out_rows, out_vis
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--epochs", type=int, default=25)
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--no-cnn", action="store_true")
+    ap.add_argument("--row", action="store_true",
+                    help="use the row-wise CNN (method 4) in the CNN column; outputs get a _row suffix")
+    ap.add_argument("--predict", nargs="+", metavar="SESSION",
+                    help="train the CNN on all labels, then predict every frame of these sessions "
+                         "(pre-labels for review) into results/height_model/prelabels.csv")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     items = load()
+    if a.predict:
+        return prelabel(items, a.predict, a.epochs)
     sessions = sorted({it["session"] for it in items})
     print(f"{len(items)} usable frames, {len(sessions)} sessions, loaded in {time.time() - t0:.0f} s", flush=True)
     preds = []
@@ -180,17 +278,44 @@ def main():
         t = time.time()
         step = [step_predict(it) for it in test]
         rf = rf_fold(train, test)
-        cnn, vis = (cnn_fold(train, test, a.epochs) if not a.no_cnn else ([np.nan] * len(test), [np.nan] * len(test)))
+        fold = row_fold if a.row else cnn_fold
+        cnn, vis = (fold(train, test, a.epochs) if not a.no_cnn else ([np.nan] * len(test), [np.nan] * len(test)))
         for it, p1, p2, p3, pv in zip(test, step, rf, cnn, vis):
             preds.append(dict(session=s, frame=it["frame"], quality=it["quality"], src=it["src"], vis=it["vis"],
                               cap=it["cap"], step=p1, rf=p2, cnn=p3, cnn_vis=pv))
         print(f"{s}: {len(test)} frames, {time.time() - t:.0f} s", flush=True)
-    with open(OUT / "loso_predictions.csv", "w", newline="") as f:
+    tag = "_row" if a.row else ""
+    with open(OUT / f"loso_predictions{tag}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(preds[0])); w.writeheader(); w.writerows(preds)
-    summarize(preds)
+    summarize(preds, tag)
 
 
-def summarize(preds):
+def prelabel(items, sessions, epochs):
+    """CNN trained on every labeled frame -> row + visibility for unlabeled sessions."""
+    test = []
+    for s in sessions:
+        for f in sorted((PHOTOS / s).glob("2*.jpg")):
+            im = Image.open(f).convert("RGB")
+            if im.size != (1600, 1200):
+                continue
+            mean = float(np.asarray(im).mean())
+            reg = im.crop((REG_X0, REG_Y0, REG_X0 + 2 * REG_W, REG_Y0 + 2 * REG_H)).resize((REG_W, REG_H), Image.BILINEAR)
+            full = np.asarray(im)
+            test.append(dict(session=s, frame=f.name, cap=None, vis=0, w=1.0, mean=mean,
+                             reg=np.asarray(reg, dtype=np.uint8),
+                             prof=full[:, 650:950].astype(np.float32).mean(axis=(1, 2))))
+    rows, vis = cnn_fold(items, test, epochs)
+    out = OUT / "prelabels.csv"
+    with open(out, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["session", "frame", "mean", "cnn", "cnn_vis", "step"])
+        for it, r, v in zip(test, rows, vis):
+            w.writerow([it["session"], it["frame"], f"{it['mean']:.0f}", f"{r:.0f}", f"{v:.2f}",
+                        f"{step_predict(it, 450, 1150):.0f}"])
+    print(f"{len(test)} frames -> {out}")
+
+
+def summarize(preds, tag=""):
     def mae(rows, k):
         e = [abs(r[k] - r["cap"]) for r in rows if not np.isnan(r[k])]
         return (np.mean(e), np.median(e), len(e)) if e else (np.nan, np.nan, 0)
@@ -216,7 +341,7 @@ def summarize(preds):
                      f"clear/ok frames passed {sum(r['cnn_vis'] >= 0.5 for r in vis_ok)}/{len(vis_ok)}")
     txt = "\n".join(lines)
     print(txt)
-    (OUT / "loso_summary.txt").write_text(txt + "\n")
+    (OUT / f"loso_summary{tag}.txt").write_text(txt + "\n")
 
 
 if __name__ == "__main__":

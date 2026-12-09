@@ -16,3 +16,51 @@ Mean absolute error, full-res px, held-out sessions:
 - CNN error is mostly a constant offset per session (-56 to +33 px); the shape of the rise is tracked to ~6 px.
 - Worst: 11-26 low fill (-56): no other session has a surface below row ~960, so it extrapolates.
 - 11-24 22:02 (+33): the cap label there is the least certain (lit band; by eye 733, snapped 708, CNN ~750).
+
+# Rerun, 2026-12-09 (17 sessions, window rows 350-1150)
+
++107 frames from 6 sessions (4 low fill, 1 big build to row 467). New labels are a
+CNN hint snapped to the brightness step (+/-30 px) and spot-checked, so they partly
+favour the step method. Raw output: `loso_summary_2026-12-09.txt`, `run_e60_2026-12-09.log`.
+
+| | 11-27 | 12-09 |
+|---|---|---|
+| CNN MAE, all clear/ok | 18 (214 frames) | 19 (246) |
+| CNN MAE, eye-read | 21 | 22 |
+| 11-26 low fill | 56 | 44 |
+| new low-fill sessions | - | 4-10 |
+| 12-08 big build (held out) | - | 53 |
+
+- The CNN does not extrapolate past the rows it was trained on. Held out, the 12-08
+  build is tracked to within ~10 px down to row ~580 (the highest training label
+  is 585), then the prediction flattens at 565-575 while the surface goes on to 467
+  (error up to 106 px). The low-fill weak spot (11-26) was the same effect at the bottom.
+- Fixes: more sessions at the extremes, and/or a row-wise output (edge score per row,
+  fully convolutional along the height) that is shift-equivariant instead of
+  regressing one number, so a surface at a new height looks like any other.
+
+# Row-wise CNN, 2026-12-09 (`--row`)
+
+Same 17 folds; the CNN predicts an edge score for every row (ResNet18 layers 1-3, width
+averaged, 1-D conv head, cross-entropy against a Gaussian at the label) instead of one
+regressed number. Raw output: `loso_summary_row.txt`, `loso_predictions_row.csv`,
+`run_row_e60_2026-12-09.log`.
+
+| | step | regression CNN | row CNN |
+|---|---|---|---|
+| all clear/ok (246) | 10 (med 0) | 19 (med 16) | 10 (med 3) |
+| eye-read only (47) | 52 | 22 | 28 |
+| unsure (132) | 93 | 13 | 33 |
+| 12-08 big build, held out | 0 | 53 | 4 |
+| 11-26 low fill | 0 | 44 | 1 |
+| 11-19 (smeared glass, eye-read) | 12 | 19 | 37 |
+
+- Extrapolation is fixed: held out, the 12-08 build is tracked to 0-13 px all the way
+  up to row 467 (the regression CNN stopped at ~570). Low fill too.
+- But it behaves like a learned brightness-edge finder: best where the label sits on the
+  step, worse where the true surface is not the strongest edge (eye-read and unsure
+  frames, the smeared 11-19 session; the lumpy first 4 frames of 12-08 pick the upper
+  lump edge at ~646 vs the 716 snap label). Clear/ok labels are mostly step-snapped, so
+  that column flatters both step and row CNN.
+- Next: combine (row CNN scores with the regression CNN as a prior on where to look), and
+  more eye-read labels on hard frames so the hard cases are actually graded.
