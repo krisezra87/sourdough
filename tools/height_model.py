@@ -268,7 +268,7 @@ def main():
     t0 = time.time()
     items = load()
     if a.predict:
-        return prelabel(items, a.predict, a.epochs)
+        return prelabel(items, a.predict, a.epochs, a.row)
     sessions = sorted({it["session"] for it in items})
     print(f"{len(items)} usable frames, {len(sessions)} sessions, loaded in {time.time() - t0:.0f} s", flush=True)
     preds = []
@@ -298,7 +298,7 @@ def main():
     summarize(preds, tag)
 
 
-def prelabel(items, sessions, epochs):
+def prelabel(items, sessions, epochs, row=False):
     """CNN trained on every labeled frame -> row + visibility for unlabeled sessions."""
     test = []
     for s in sessions:
@@ -312,8 +312,14 @@ def prelabel(items, sessions, epochs):
             test.append(dict(session=s, frame=f.name, cap=None, vis=0, w=1.0, mean=mean,
                              reg=np.asarray(reg, dtype=np.uint8),
                              prof=full[:, 650:950].astype(np.float32).mean(axis=(1, 2))))
-    rows, vis = cnn_fold(items, test, epochs)
-    out = OUT / "prelabels.csv"
+    items = [it for it in items if it["session"] not in sessions]   # never train on the target
+    rows, vis = (row_fold if row else cnn_fold)(items, test, epochs)
+    tag = "_row" if row else ""
+    if row:
+        np.savez_compressed(OUT / "row_scores_predict.npz",
+                            keys=np.array([f"{it['session']}/{it['frame']}" for it in test]),
+                            scores=np.stack(ROW_SCORES), win_top=WIN_TOP, reg_y0=REG_Y0)
+    out = OUT / f"prelabels{tag}.csv"
     with open(out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["session", "frame", "mean", "cnn", "cnn_vis", "step"])

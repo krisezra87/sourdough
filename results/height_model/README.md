@@ -84,3 +84,26 @@ Best or near-best in every column. Tracking alone barely helped (the row CNN's m
 a consistently wrong edge for a whole session, not one-frame jumps); the regression prior
 is what fixes the smeared and lumpy frames. A heavier prior (weight 4) trades the 12-08
 build (5 px) for slightly better hard frames (eye-read 20, unsure 13).
+
+# First blind session, 2026-12-10 (watch_20261209_1227)
+
+Labelled by eye before seeing any model output (eye anchors snapped to the step within
++/-30 px; 18 ok, 28 unsure), then both CNNs trained on the 17 earlier sessions and
+predicted it (`--predict`, `--predict --row`). Hard session: smeared glass with a flat low
+fill until 23:00, then a new feed with an unusually tall lit band.
+
+| MAE (rows) | regression | row | combined |
+|---|---|---|---|
+| all (46) | 31.5 | 24.4 | 28.2 |
+| ok (18) | 12.6 | 4.4 | 7.2 |
+| unsure (28) | 43.6 | 37.3 | 41.6 |
+| phase 1, smear | 19.8 | 21.2 | 21.5 |
+| phase 2, new feed | 42.2 | 27.4 | 34.3 |
+
+- The combination did not hold up here: the regression CNN was ~50 rows low all through
+  phase 2 and its prior pulled the combined answer down with it. Row CNN alone was best.
+  The in-sample tuning (prior weight 2) was optimistic, as expected.
+- Labels here were snapped to the brightness step, which favours the row CNN; the 12:27-
+  14:00 labels (~800) sit on a weak step where all three models say ~860, so those labels
+  are doubtful too.
+- One session is not enough to choose. Keep collecting; re-grade each new session blind.
